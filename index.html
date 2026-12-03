@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>TAFE East Zone – CS Field Tool v139</title>
+<title>TAFE East Zone – CS Field Tool v140</title>
 <style>
 :root{--navy:#1F3864;--orange:#C55A11;--green:#1a7f37;--red:#cc2200;--amber:#d4a017;--blue:#2563eb;--sub:#6b7280;--border:#e5e7eb;--light:#f8f9fb;--card:#fff}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
@@ -2325,7 +2325,7 @@ function showApp(){
     var upill=document.getElementById('upill');
     if(upill)upill.textContent=role+' . '+name.split(' ')[0];
     var tsub=document.getElementById('top-sub');
-    if(tsub)tsub.textContent='CS Field Tool v139';
+    if(tsub)tsub.textContent='CS Field Tool v140';
   }catch(e){}
 
   // Step 3: Set dates
@@ -5666,7 +5666,7 @@ function _seCompGetData(mon,yr){
   dealers.forEach(function(d){
     var se=d.se;if(!se||!seTgt[se])return;
     if(d.isASK||d.isKPD)return;
-    var t=getTarget('dealer',d.id,mon,yr)||getTarget('dealer',d.code,mon,yr)||{};
+    var t=getTarget('dealer',d.id,mon,yr)||getTarget('direct',d.id,mon,yr)||getTarget('dealer',d.code,mon,yr)||getTarget('direct',d.code,mon,yr)||{};
     seTgt[se].sl+=((parseFloat(t.sl)||0)*mtdRatio);
     seTgt[se].rev+=((parseFloat(t.rev)||0)*mtdRatio);
     seTgt[se].sec+=((parseFloat(t.soil)||0)+(parseFloat(t.sparts)||0))*mtdRatio;
